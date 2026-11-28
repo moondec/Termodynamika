@@ -2,10 +2,11 @@ library(ggplot2)
 library(dplyr)
 library(reticulate)
 
-# Wykres T-s do Ćw. 4 (Cwiczenia/04_Obieg_Rankine.qmd):
-# turbina przeciwprężna zamiast zaworu redukcyjnego (przykład z Ćw. 3 i 4):
-# wlot = para z kotła 10 bar / 250 °C, wylot = 2 bar, η_is = 0.80,
-# dla porównania dławienie na zaworze (h = const) do 2 bar.
+# Wykresy T-s dla przykładu z Ćw. 3 i 4 (para z kotła 10 bar / 250 °C, wylot 2 bar):
+#  - ../img/rankine_ts_przeciwprezna.png – Ćw. 4 (Cwiczenia/04_Obieg_Rankine.qmd):
+#    turbina przeciwprężna (η_is = 0.80) zamiast zaworu, dla porównania dławienie (h = const);
+#  - ../img/dlawienie_ts.png – Ćw. 3, Zad. 3.4 (Cwiczenia/03_Kociol_Parowy.qmd):
+#    samo dławienie na zaworze, stany numerowane jak w Ćw. 3 (2 → 3).
 # Uruchamiać z katalogu tools/:  Rscript generate_rankine_chart.R
 
 # Setup środowiska
@@ -96,25 +97,36 @@ leg_lab <- c(lab_iz,
              lab_d)
 
 # --- 3. RYSOWANIE (zbliżenie na obszar pracy turbiny) ---
-p <- ggplot() +
-  geom_path(data = sat_data, aes(x = s_vap, y = T_C), color = "red", linewidth = 1, alpha = 0.6) +
+# Tło i wygląd wspólne dla wykresów Ćw. 4 i Ćw. 3
+tlo <- list(
+  geom_path(data = sat_data, aes(x = s_vap, y = T_C), color = "red", linewidth = 1, alpha = 0.6),
   # izobary
-  geom_path(data = iso_p1, aes(s, T), color = "gray55", linewidth = 0.8, linetype = "dotted") +
-  geom_path(data = iso_p2, aes(s, T), color = "gray55", linewidth = 0.8, linetype = "dotted") +
-  annotate("text", x = 5.85, y = t_sat1 + 5, label = "p = 10 bar", color = "gray40", size = 4.5, hjust = 0) +
-  annotate("text", x = 5.85, y = t_sat2 + 5, label = "p = 2 bar", color = "gray40", size = 4.5, hjust = 0) +
-  annotate("text", x = 6.27, y = 238, label = "x = 1", color = "red", alpha = 0.8, size = 4.5, hjust = 0) +
-  annotate("text", x = 6.05, y = 145, label = "para mokra\n(0 < x < 1)", color = "gray50", size = 4.5) +
-  annotate("text", x = 7.75, y = 175, label = "para przegrzana", color = "gray50", size = 4.5) +
+  geom_path(data = iso_p1, aes(s, T), color = "gray55", linewidth = 0.8, linetype = "dotted"),
+  geom_path(data = iso_p2, aes(s, T), color = "gray55", linewidth = 0.8, linetype = "dotted"),
+  annotate("text", x = 5.85, y = t_sat1 + 5, label = "p = 10 bar", color = "gray40", size = 4.5, hjust = 0),
+  annotate("text", x = 5.85, y = t_sat2 + 5, label = "p = 2 bar", color = "gray40", size = 4.5, hjust = 0),
+  annotate("text", x = 6.27, y = 238, label = "x = 1", color = "red", alpha = 0.8, size = 4.5, hjust = 0),
+  annotate("text", x = 6.05, y = 145, label = "para mokra\n(0 < x < 1)", color = "gray50", size = 4.5),
+  annotate("text", x = 7.75, y = 175, label = "para przegrzana", color = "gray50", size = 4.5)
+)
+wyglad <- list(
+  coord_cartesian(xlim = c(5.8, 8.1), ylim = c(105, 265)),
+  scale_x_continuous(breaks = seq(5.8, 8.2, 0.2)),
+  theme_bw(base_size = 15),
+  theme(legend.position = "bottom", legend.direction = "vertical",
+        legend.key.width = unit(1.6, "cm"), legend.text = element_text(size = 13))
+)
+strzalka <- arrow(ends = "last", type = "closed", length = unit(0.3, "cm"))
+
+p <- ggplot() +
+  tlo +
   # procesy
   geom_path(data = proc, aes(s, T, color = proces, linetype = proces, group = proces), linewidth = 1.3,
-            arrow = arrow(ends = "last", type = "closed", length = unit(0.3, "cm"))) +
+            arrow = strzalka) +
   scale_color_manual(values = c("black", "#d62728", "gray40"), labels = leg_lab, name = NULL) +
   scale_linetype_manual(values = c("solid", "solid", "dashed"), labels = leg_lab, name = NULL) +
   geom_point(data = pts, aes(s, T), size = 3.5) +
   geom_text(data = pts, aes(s, T, label = lab, hjust = hj, vjust = vj), fontface = "bold", size = 5) +
-  coord_cartesian(xlim = c(5.8, 8.1), ylim = c(105, 265)) +
-  scale_x_continuous(breaks = seq(5.8, 8.2, 0.2)) +
   labs(
     title = "Turbina przeciwprężna zamiast zaworu (wykres T-s)",
     subtitle = sprintf("Para z kotła %g bar / %g °C → %g bar;   2s: x = %.3f,   2r: x = %.3f",
@@ -123,8 +135,37 @@ p <- ggplot() +
     x = "Entropia właściwa s [kJ/(kg·K)]",
     y = "Temperatura t [°C]"
   ) +
-  theme_bw(base_size = 15) +
-  theme(legend.position = "bottom", legend.direction = "vertical",
-        legend.key.width = unit(1.6, "cm"), legend.text = element_text(size = 13))
+  wyglad
 
 ggsave("../img/rankine_ts_przeciwprezna.png", plot = p, width = 9, height = 6.6, dpi = 150)
+
+# --- 4. ĆW. 3, ZAD. 3.4: samo dławienie (bez turbiny), numeracja stanów z Ćw. 3 ---
+# Δs zaokrąglone do 0.01: tablice (Zad. 3.4) i CoolProp różnią się w trzecim miejscu
+lab_d3 <- "zawór redukcyjny: 2 → 3 (h = const)"
+pts3 <- data.frame(
+  s = c(s1, sD),
+  T = c(t1, tD),
+  lab = c(sprintf("2: %g bar, %g °C", p1 / 1e5, t1),
+          sprintf("3: %g bar, %.0f °C", p2 / 1e5, tD)),
+  hj = c(1.1, 0.5),
+  vj = c(-0.6, -1.2)
+)
+
+p3 <- ggplot() +
+  tlo +
+  geom_path(data = transform(thr, proces = lab_d3), aes(s, T, color = proces, linetype = proces),
+            linewidth = 1.3, arrow = strzalka) +
+  scale_color_manual(values = "gray40", name = NULL) +
+  scale_linetype_manual(values = "dashed", name = NULL) +
+  geom_point(data = pts3, aes(s, T), size = 3.5) +
+  geom_text(data = pts3, aes(s, T, label = lab, hjust = hj, vjust = vj), fontface = "bold", size = 5) +
+  labs(
+    title = "Dławienie pary na zaworze redukcyjnym (wykres T-s)",
+    subtitle = sprintf("Para z kotła %g bar / %g °C → %g bar;   Δs = s₃ − s₂ ≈ %.2f kJ/(kg·K)",
+                       p1 / 1e5, t1, p2 / 1e5, sD - s1),
+    x = "Entropia właściwa s [kJ/(kg·K)]",
+    y = "Temperatura t [°C]"
+  ) +
+  wyglad
+
+ggsave("../img/dlawienie_ts.png", plot = p3, width = 9, height = 6.6, dpi = 150)

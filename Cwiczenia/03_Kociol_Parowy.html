@@ -394,8 +394,8 @@
 </div>
 </div></div>
 </section>
-<section id="zadanie-3.4-cd.-odczyt-temperatury-z-tablic" class="slide level2 small">
-<h2><i class="bi bi-droplet"></i> Zadanie 3.4 (cd.): Odczyt temperatury z tablic</h2>
+<section id="zadanie-3.4-cd.-odczyt-temperatury-i-entropii-z-tablic" class="slide level2 small">
+<h2><i class="bi bi-droplet"></i> Zadanie 3.4 (cd.): Odczyt temperatury i entropii z tablic</h2>
 <div class="columns">
 <div class="column" style="width:40%;">
 <div title="Tablica B1, kolumna 0,2 MPa (= 2 bar)">
@@ -413,16 +413,19 @@
 <tr class="header">
 <th style="text-align: center;"><span class="math inline">\(t\)</span> [°C]</th>
 <th style="text-align: center;"><span class="math inline">\(h\)</span> [kJ/kg]</th>
+<th style="text-align: center;"><span class="math inline">\(s\)</span> [kJ/(kg·K)]</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: center;">200</td>
 <td style="text-align: center;">2870</td>
+<td style="text-align: center;">7.507</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">250</td>
 <td style="text-align: center;">2971</td>
+<td style="text-align: center;">7.709</td>
 </tr>
 </tbody>
 </table>
@@ -434,10 +437,19 @@
 <p>Szukamy temperatury, przy której <span class="math inline">\(h_3 = 2943\ \text{kJ/kg}\)</span> – leży ona między 200 a 250 °C. <strong>Interpolacja „odwrotna”</strong> (znamy <span class="math inline">\(h\)</span>, szukamy <span class="math inline">\(t\)</span>):</p>
 <p><span class="math display">\[ t_3 = t_a + \frac{h_3 - h_a}{h_b - h_a} \cdot (t_b - t_a) \]</span></p>
 </div></div>
+<div class="columns">
+<div class="column" style="width:50%;">
 <div class="panel panel-blue fragment">
-<p><span class="math display">\[ t_3 = 200 + \frac{2943 - 2870}{2971 - 2870} \cdot (250 - 200) = 200 + 0.723 \cdot 50 \]</span></p>
+<p><span class="math display">\[ \begin{aligned} t_3 &amp;= 200 + \frac{2943 - 2870}{2971 - 2870} \cdot (250 - 200) \\ &amp;= 200 + 0.723 \cdot 50 \end{aligned} \]</span></p>
 <p><span class="answer"><span class="math inline">\(t_3 \approx 236.1\ \text{°C}\)</span></span></p>
 </div>
+</div><div class="column" style="width:50%;">
+<div class="panel panel-blue fragment">
+<p><span class="panel-title">Entropia po dławieniu (ten sam współczynnik 0.723)</span> <span class="math display">\[ s_3 = 7.507 + 0.723 \cdot (7.709 - 7.507) \]</span></p>
+<p><span class="answer"><span class="math inline">\(s_3 \approx 7.653\ \text{kJ/(kg·K)}\)</span></span></p>
+<p><span class="small-note">Przed zaworem <span class="math inline">\(s_2 = 6.926\)</span> (Tablica B2) – entropia wzrosła. Interpretacja na wykresie T-s na następnym slajdzie.</span></p>
+</div>
+</div></div>
 <div class="fragment" title="Wniosek">
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
@@ -454,6 +466,22 @@
 </div>
 </div>
 <p><span class="small-note">Uwaga: jeśli <span class="math inline">\(h_3\)</span> leży między <span class="math inline">\(h''\)</span> (wiersz pogrubiony, <span class="math inline">\(x = 1\)</span>) a pierwszym wierszem tablicy przegrzania, interpoluj od stanu nasycenia: <span class="math inline">\(t_a = t_s\)</span> (Załącznik A), <span class="math inline">\(h_a = h''\)</span>.</span></p>
+</section>
+<section id="zadanie-3.4-cd.-dławienie-na-wykresie-t-s" class="slide level2">
+<h2><i class="bi bi-graph-up"></i> Zadanie 3.4 (cd.): Dławienie na wykresie T-s</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<p><img data-src="../img/dlawienie_ts.png" style="width:100.0%"></p>
+</div><div class="column" style="width:45%;">
+<div class="panel panel-blue">
+<ul>
+<li><strong>2 → 3</strong> – zawór redukcyjny <span class="nowrap">(<span class="math inline">\(h = \text{const}\)</span>)</span>: ciśnienie spada z 10 do 2 bar, a temperatura tylko o <span class="nowrap">ok. 14 K</span>.</li>
+<li>Entropia rośnie: <span class="math inline">\(s_3 - s_2 \approx 7.653 - 6.926 = 0.727\ \text{kJ/(kg·K)}\)</span>, choć zawór nie wymienia ciepła z otoczeniem – dławienie jest <strong>nieodwracalne</strong>.</li>
+<li>Linia <span class="math inline">\(h = \text{const}\)</span> w obszarze pary przegrzanej jest prawie pozioma: dla gazu doskonałego <span class="math inline">\(h\)</span> zależy tylko od <span class="math inline">\(T\)</span>, więc dławienie nie zmieniałoby temperatury.</li>
+</ul>
+</div>
+<p>W Ćw. 4 zastąpimy zawór turbiną; na tamtym wykresie stan 2 to punkt 1, a stan 3 to <span class="nowrap">punkt D</span>.</p>
+</div></div>
 </section>
 <section id="zadanie-3.5-para-mokra-stopień-suchości" class="slide level2 small">
 <h2><i class="bi bi-thermometer-half"></i> Zadanie 3.5: Para Mokra – Stopień Suchości</h2>

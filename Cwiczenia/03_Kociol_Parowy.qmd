@@ -173,15 +173,15 @@ Proces dławienia jest **izentalpowy**: $h_3 = h_2$.
 :::
 :::
 
-## <i class="bi bi-droplet"></i> Zadanie 3.4 (cd.): Odczyt temperatury z tablic {.small}
+## <i class="bi bi-droplet"></i> Zadanie 3.4 (cd.): Odczyt temperatury i entropii z tablic {.small}
 
 ::: {.columns}
 ::: {.column width="40%"}
 ::: {.callout-note title="Tablica B1, kolumna 0,2 MPa (= 2 bar)"}
-| $t$ [°C] | $h$ [kJ/kg] |
-|:--------:|:-----------:|
-| 200 | 2870 |
-| 250 | 2971 |
+| $t$ [°C] | $h$ [kJ/kg] | $s$ [kJ/(kg·K)] |
+|:--------:|:-----------:|:---------------:|
+| 200 | 2870 | 7.507 |
+| 250 | 2971 | 7.709 |
 :::
 :::
 
@@ -192,10 +192,24 @@ $$ t_3 = t_a + \frac{h_3 - h_a}{h_b - h_a} \cdot (t_b - t_a) $$
 :::
 :::
 
+::: {.columns}
+::: {.column width="50%"}
 ::: {.panel .panel-blue .fragment}
-$$ t_3 = 200 + \frac{2943 - 2870}{2971 - 2870} \cdot (250 - 200) = 200 + 0.723 \cdot 50 $$
+$$ \begin{aligned} t_3 &= 200 + \frac{2943 - 2870}{2971 - 2870} \cdot (250 - 200) \\ &= 200 + 0.723 \cdot 50 \end{aligned} $$
 
 [$t_3 \approx 236.1\ \text{°C}$]{.answer}
+:::
+:::
+::: {.column width="50%"}
+::: {.panel .panel-blue .fragment}
+[Entropia po dławieniu (ten sam współczynnik 0.723)]{.panel-title}
+$$ s_3 = 7.507 + 0.723 \cdot (7.709 - 7.507) $$
+
+[$s_3 \approx 7.653\ \text{kJ/(kg·K)}$]{.answer}
+
+[Przed zaworem $s_2 = 6.926$ (Tablica B2) – entropia wzrosła. Interpretacja na wykresie T-s na następnym slajdzie.]{.small-note}
+:::
+:::
 :::
 
 ::: {.fragment .callout-tip title="Wniosek"}
@@ -203,6 +217,24 @@ Dławienie obniżyło ciśnienie drastycznie (10 → 2 bar), ale temperatura spa
 :::
 
 [Uwaga: jeśli $h_3$ leży między $h''$ (wiersz pogrubiony, $x = 1$) a pierwszym wierszem tablicy przegrzania, interpoluj od stanu nasycenia: $t_a = t_s$ (Załącznik A), $h_a = h''$.]{.small-note}
+
+## <i class="bi bi-graph-up"></i> Zadanie 3.4 (cd.): Dławienie na wykresie T-s
+
+::: {.columns}
+::: {.column width="55%"}
+![](../img/dlawienie_ts.png){width="100%"}
+:::
+
+::: {.column width="45%"}
+::: {.panel .panel-blue}
+*   **2 → 3** – zawór redukcyjny [($h = \text{const}$)]{.nowrap}: ciśnienie spada z 10 do 2 bar, a temperatura tylko o [ok. 14 K]{.nowrap}.
+*   Entropia rośnie: $s_3 - s_2 \approx 7.653 - 6.926 = 0.727\ \text{kJ/(kg·K)}$, choć zawór nie wymienia ciepła z otoczeniem – dławienie jest **nieodwracalne**.
+*   Linia $h = \text{const}$ w obszarze pary przegrzanej jest prawie pozioma: dla gazu doskonałego $h$ zależy tylko od $T$, więc dławienie nie zmieniałoby temperatury.
+:::
+
+W Ćw. 4 zastąpimy zawór turbiną; na tamtym wykresie stan 2 to punkt 1, a stan 3 to [punkt D]{.nowrap}.
+:::
+:::
 
 ## <i class="bi bi-thermometer-half"></i> Zadanie 3.5: Para Mokra – Stopień Suchości {.small}
 
