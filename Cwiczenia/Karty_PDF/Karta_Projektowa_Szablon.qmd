@@ -196,6 +196,7 @@ p_dlaw <- p$p_dlawienie
 h_before_dlaw <- PropW("H", "P", p_k_Pa, "T", T_para_K)  # [J/kg]
 t_3_dlaw <- PropW("T", "H", h_before_dlaw, "P", p_dlaw_Pa) - 273.15  # [°C]
 hg_dlaw <- PropW("H", "P", p_dlaw_Pa, "Q", 1) / 1000  # h'' przy ciśnieniu po dławieniu
+s_3_dlaw <- PropW("S", "H", h_before_dlaw, "P", p_dlaw_Pa) / 1000  # s po dławieniu (punkt D w Ćw. 4)
 
 # Zad 3.5: Para Mokra — stopień suchości
 # hm podane jako parametr (z zakresu 2200-2600 kJ/kg)
@@ -817,16 +818,18 @@ gdzie $h_1 = c_w \cdot t_{\text{zas}} \approx 4{,}19 \cdot t_{\text{zas}}$ kJ/kg
 
 **Kontekst:** Przed wejściem do wymiennika ciepła ciśnienie pary jest redukowane zaworem redukcyjnym (dławienie) z $p_2=$ **`r p$p_kociol` bar** do $p_3=$ **`r p$p_dlawienie` bar**. Proces jest izentalpowy ($h_3 = h_2$).
 
-**Pytanie:** Jaka będzie temperatura pary po dławieniu?
+**Pytanie:** Jaka będzie temperatura i entropia pary po dławieniu?
 
 1. Stan początkowy (para z kotła, Zad. 3.2): $h_2 \approx$ `r f(h2_kociol, 0)` kJ/kg (dla `r p$p_kociol` bar).
 2. Stan końcowy: $p_3=$ `r p$p_dlawienie` bar, $h_3 = h_2$.
 
-`r if(!sa) "\\vspace{2cm}"`
+`r if(!sa) "\\vspace{3cm}"`
 - Czy para po dławieniu jest nadal przegrzana? (porównaj $h_3$ z $h''$ dla `r p$p_dlawienie` bar): `r if(sa) paste0("\\textbf{\\textcolor{answercolor}{Tak}} --- $h_3 = ", f(h2_kociol, 0), " > h'' = ", f(hg_dlaw, 0), "$ kJ/kg") else "........"`
 - Temperatura po dławieniu $t_3$ = `r ans(t_3_dlaw, "°C", approx=TRUE)`
+- Entropia po dławieniu $s_3$ = `r ans(s_3_dlaw, "kJ/(kg$\\cdot$K)", d=3, approx=TRUE)`
+`r sol("\n\n\\textcolor{red}{$$ s_3 - s_2 = %.3f - %.3f = %.3f \\text{ kJ/(kg}\\cdot\\text{K)} > 0 \\quad \\text{(dławienie nieodwracalne)} $$}", s_3_dlaw, s2_kociol, s_3_dlaw - s2_kociol)`
 
-*(Odczyt z tablic przegrzania dla `r p$p_dlawienie` bar i entalpii $h_3$ --- interpolacja liniowa między wierszami tablicy. Jeśli $h_3$ leży między $h''$ a pierwszym wierszem tablicy, interpoluj od stanu nasycenia ($t_s$, $h''$).)*
+*(Odczyt z tablic przegrzania dla `r p$p_dlawienie` bar i entalpii $h_3$ --- interpolacja liniowa między wierszami tablicy; ten sam współczynnik interpolacji daje $s_3$. Jeśli $h_3$ leży między $h''$ a pierwszym wierszem tablicy, interpoluj od stanu nasycenia ($t_s$, $h''$, $s''$).)*
 
 ## Zad. 3.5 --- Para Mokra – Stopień Suchości \Tablice
 
