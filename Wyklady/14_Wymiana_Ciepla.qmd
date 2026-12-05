@@ -64,8 +64,8 @@ knitr::opts_chunk$set(dev.args = list(bg = "transparent"))
 ## <i class="bi bi-list-ol"></i> Agenda Wykładu {data-menu-title="Agenda"}
 
 1.  **Trzy Mechanizmy Wymiany Ciepła**
-2.  **Przewodzenie** (Prawo Fouriera, Ściana)
-3.  **Konwekcja i Przenikanie Ciepła** (Prawo Newtona, Współczynnik U)
+2.  **Przewodzenie i Przenikanie Ciepła** (Prawo Fouriera, Ściana, Współczynnik U)
+3.  **Konwekcja** (Prawo Newtona)
 4.  **Promieniowanie** (Prawo Stefana-Boltzmanna)
 5.  **Wymienniki Ciepła** (Współprąd vs Przeciwprąd)
 
@@ -173,6 +173,22 @@ $$ R'_{\text{całkowite}} = R'_1 + R'_2 + R'_3 \quad [\text{m}^2\text{K/W}] $$
 Duży opór = Dobra izolacja.
 :::
 
+## <i class="bi bi-building"></i> Przenikanie Ciepła (Współczynnik U)
+
+::: {.callout-note title="Współczynnik przenikania ciepła"}
+W budownictwie interesuje nas ciepło płynące od powietrza wewn. do powietrza zewn.
+Suma oporów jednostkowych ($R'_{si} + R'_{\text{ściany}} + R'_{se}$) [m²K/W].
+:::
+
+::: {.panel .panel-blue .fragment}
+$$ U = k = \frac{1}{R'_{si} + \Sigma \frac{\delta}{\lambda} + R'_{se}} \quad [\text{W/(m}^2\text{K)}] $$
+$$ \dot{Q} = U A \, (T_i - T_e) $$
+:::
+
+::: {.fragment .callout-important appearance="simple"}
+Dla nowoczesnego domu $U < 0{,}2$ W/(m²K).
+:::
+
 ## <i class="bi bi-wind"></i> 3. Konwekcja i Prawo Newtona
 
 ::: {.callout-tip title="Prawo Newtona dla konwekcji"}
@@ -189,22 +205,6 @@ $$ \dot{Q} = \alpha A (T_{pow} - T_{pl}) $$
 *   Konwekcja naturalna (kaloryfer): 5–20 W/(m²·K)
 *   Konwekcja wymuszona (wiatr, wentylator): 50–200 W/(m²·K)
 *   Wrzenie wody: 5000+ W/(m²·K)
-:::
-
-## <i class="bi bi-building"></i> Przenikanie Ciepła (Współczynnik U)
-
-::: {.callout-note title="Współczynnik przenikania ciepła"}
-W budownictwie interesuje nas ciepło płynące od powietrza wewn. do powietrza zewn.
-Suma oporów jednostkowych ($R'_{si} + R'_{\text{ściany}} + R'_{se}$) [m²K/W].
-:::
-
-::: {.panel .panel-blue .fragment}
-$$ U = k = \frac{1}{R'_{si} + \Sigma \frac{\delta}{\lambda} + R'_{se}} \quad [\text{W/(m}^2\text{K)}] $$
-$$ \dot{Q} = U A \, (T_i - T_e) $$
-:::
-
-::: {.fragment .callout-important appearance="simple"}
-Dla nowoczesnego domu $U < 0{,}2$ W/(m²K).
 :::
 
 ## <i class="bi bi-sun"></i> 4. Promieniowanie {.small}

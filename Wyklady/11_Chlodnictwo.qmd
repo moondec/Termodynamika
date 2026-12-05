@@ -384,14 +384,14 @@ Dwa parametry decydują o dopuszczalności stosowania czynnika chłodniczego.
 
 ::: {.column width="48%"}
 
-### <i class="bi bi-sun"></i> ODP — Potencjał Niszczenia Ozonu {.fragment}
+### <i class="bi bi-sun"></i> ODP — Potencjał Niszczenia Ozonu {.fragment fragment-index=1}
 
-::: {.panel .panel-amber}
+::: {.panel .panel-amber .fragment fragment-index=1}
 Miara zdolności substancji do niszczenia stratosferycznej warstwy ozonowej.
 Odniesienie: **R11 (CFC-11) → ODP = 1,0**
 :::
 
-::: {.fragment .panel .panel-blue}
+::: {.fragment fragment-index=3 .panel .panel-blue}
 *   Czynniki **CFC** (R12): ODP = 1,0 ⛔ **Zakazane** (Protokół z Montrealu)
 *   Czynniki **HCFC** (R22): ODP = 0,05 ⛔ **Zakazane w UE (od 2015 r.)**
 *   Czynniki **HFC, HFO, naturalne**: ODP = **0** ✅
@@ -404,14 +404,14 @@ Odniesienie: **R11 (CFC-11) → ODP = 1,0**
 
 ::: {.column width="48%"}
 
-### <i class="bi bi-thermometer-high"></i> GWP — Potencjał Globalnego Ocieplenia {.fragment}
+### <i class="bi bi-thermometer-high"></i> GWP — Potencjał Globalnego Ocieplenia {.fragment fragment-index=2}
 
-::: {.panel .panel-amber}
+::: {.panel .panel-amber .fragment fragment-index=2}
 Miara wpływu na efekt cieplarniany w horyzoncie **100 lat**.
 Odniesienie: **CO₂ → GWP = 1**
 :::
 
-::: {.fragment .panel .panel-blue}
+::: {.fragment fragment-index=4 .panel .panel-blue}
 *   **R410A:** GWP = **2 088** → 1 kg wycieku ≈ 2 t CO₂ ⛔
 *   **R134a:** GWP = **1 430** ⚠️
 *   **R290 (Propan):** GWP = **3** → de facto neutralny ✅
@@ -421,7 +421,7 @@ Odniesienie: **CO₂ → GWP = 1**
 
 ::::
 
-::: {.fragment .panel .panel-green}
+::: {.fragment fragment-index=5 .panel .panel-green}
 **ODP** rozwiązało problem ozonu (Protokół z Montrealu, 1987). Teraz walczymy z **GWP** — rezygnacja z HFC stała się koniecznością.
 :::
 
