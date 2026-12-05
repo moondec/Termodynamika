@@ -376,7 +376,7 @@ GWP100 wg IPCC AR4 (dla HFO — AR6), jak w rozporządzeniu (UE) 2024/573.
 Przyszłość to czynniki **naturalne** (GWP ≈ 0) i **HFO** (GWP < 10). Rozporządzenie UE F-Gas (2024/573) wymusza stopniowe wycofanie HFC z rynku UE do 2050 r.
 :::
 
-## <i class="bi bi-shield-exclamation"></i> 6a. Metryki Ekologiczne: ODP i GWP {style="font-size: 0.9em;"}
+## <i class="bi bi-shield-exclamation"></i> 6a. Metryki Ekologiczne: ODP i GWP {style="font-size: 0.86em;"}
 
 Dwa parametry decydują o dopuszczalności stosowania czynnika chłodniczego.
 
@@ -384,7 +384,7 @@ Dwa parametry decydują o dopuszczalności stosowania czynnika chłodniczego.
 
 ::: {.column width="48%"}
 
-### <i class="bi bi-sun"></i> ODP — Potencjał Niszczenia Ozonu {.fragment fragment-index=1}
+### <i class="bi bi-sun"></i> ODP — Potencjał Niszczenia Ozonu {.fragment fragment-index=1 style="font-size: 1.05em;"}
 
 ::: {.panel .panel-amber .fragment fragment-index=1}
 Miara zdolności substancji do niszczenia stratosferycznej warstwy ozonowej.
@@ -404,15 +404,15 @@ Odniesienie: **R11 (CFC-11) → ODP = 1,0**
 
 ::: {.column width="48%"}
 
-### <i class="bi bi-thermometer-high"></i> GWP — Potencjał Globalnego Ocieplenia {.fragment fragment-index=2}
+### <i class="bi bi-thermometer-high"></i> GWP — Potencjał Globalnego Ocieplenia {.fragment fragment-index=2 style="font-size: 1.05em;"}
 
 ::: {.panel .panel-amber .fragment fragment-index=2}
 Miara wpływu na efekt cieplarniany w horyzoncie **100 lat**.
-Odniesienie: **CO₂ → GWP = 1**
+Odniesienie: [**CO₂ → GWP = 1**]{.nowrap}
 :::
 
 ::: {.fragment fragment-index=4 .panel .panel-blue}
-*   **R410A:** GWP = **2 088** → 1 kg wycieku ≈ 2 t CO₂ ⛔
+*   **R410A:** GWP = **2 088** → 1 kg wycieku ≈ [2 t CO₂ ⛔]{.nowrap}
 *   **R134a:** GWP = **1 430** ⚠️
 *   **R290 (Propan):** GWP = **3** → de facto neutralny ✅
 :::
